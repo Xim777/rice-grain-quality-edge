@@ -1,18 +1,8 @@
-Below is an **updated version of your original `README.md`**, not a rewrite from scratch.
-I have **kept your structure**, **added the missing explanations**, and **explicitly documented which files/scripts go into which folders at each step**, as you requested.
-
-I will first give you the **updated README content**, then a **clear file–folder mapping table**.
-
-> The updates are based directly on your original file .
-
----
-
 # Rice Quality Detection at the Edge
 
 Lightweight computer vision system for **on-device rice grain quality assessment**.
 The project focuses on building an **edge-optimized model (<5MB, target <1MB)** that can analyze images locally on a mobile device and report rice quality parameters without cloud dependency.
 
----
 
 ## Problem Statement
 
@@ -20,7 +10,6 @@ Rice quality assessment is traditionally performed manually by visual inspection
 
 The system is designed to operate entirely offline and is optimized for constrained environments such as mobile CPUs.
 
----
 
 ## Dataset Description
 
@@ -36,11 +25,10 @@ The dataset consists of images containing **multiple rice grains and non-rice ob
 * Dynamic lighting conditions
 * Varying camera distance and orientation
 
-⚠️ **Important:**
+**Important:**
 A single image may contain **multiple rice quality categories simultaneously**.
 Therefore, **image-level classification is not applicable**.
 
----
 
 ## Rice Quality Parameters
 
@@ -55,18 +43,15 @@ The following quality parameters are considered, based on the dataset descriptio
 * **Unhulled Rice** – grains with husk intact
 * **Foreign Objects** – stones, insects, or non-rice debris
 
----
-
 ## Core Dataset Challenge
 
 Because each raw image contains **multiple objects belonging to different classes**, the following is **not possible**:
 
-* ❌ Assigning a raw image to a single class folder
-* ❌ Training a standard image-classification model directly on raw images
+*  Assigning a raw image to a single class folder
+*  Training a standard image-classification model directly on raw images
 
 This requires **object-level dataset construction**.
 
----
 
 ## Dataset Construction Strategy (Key Design Decision)
 
@@ -83,8 +68,6 @@ Raw image (many grains)
 → One object per image
 → Folder-based classification
 ```
-
----
 
 ## Automatic Object Extraction & Pre-Labeling
 
@@ -103,7 +86,7 @@ To efficiently build the dataset, an **OpenCV-based preprocessing script** is us
 * Assigns a **preliminary class label**
 * Saves each crop into a corresponding class folder
 
-⚠️ These labels are **pre-labels only** and are manually reviewed once before training.
+These labels are **pre-labels only** and are manually reviewed once before training.
 
 ### Relative Size Handling
 
@@ -116,10 +99,6 @@ Therefore:
 
 * The **largest intact grains in an image are treated as implicit references**
 * Other grains are categorized **relative to these**
-
-This mirrors real-world manual quality inspection practices.
-
----
 
 ## Generated Dataset Structure
 
@@ -213,10 +192,10 @@ User image
 
 ## Status
 
-* Dataset analysis: ✅ Completed
-* Dataset construction script: ✅ Implemented
-* Auto dataset generation: ✅ Implemented
-* Manual verification: ⏳ Pending
-* Model training: ⏳ Pending
-* Edge optimization: ⏳ Pending
-* Mobile demo: ⏳ Pending
+* Dataset analysis:  Completed
+* Dataset construction script:  Implemented
+* Auto dataset generation:  Implemented
+* Manual verification:  Pending
+* Model training:  Pending
+* Edge optimization:  Pending
+* Mobile demo:  Pending
